@@ -1,0 +1,72 @@
+{
+  "project": "Powertech Electro Services",
+  "artifact": "pes-v1-production-candidate.zip",
+  "checks": {
+    "javascript_syntax": {
+      "status": "PASS",
+      "detail": "node --check completed without syntax errors"
+    },
+    "page_templates": {
+      "status": "PASS",
+      "passed": 24,
+      "errors": 0
+    },
+    "route_mapping": {
+      "status": "PASS",
+      "passed": 23,
+      "total": 23
+    },
+    "generated_markup": {
+      "status": "PASS",
+      "issues": 0
+    },
+    "css_parse": {
+      "status": "PASS",
+      "errors": 0
+    },
+    "local_raster_assets": {
+      "status": "PASS",
+      "verified": 23,
+      "errors": 0
+    },
+    "cloudflare_form_handler": {
+      "status": "PASS",
+      "detail": "Local smoke tests used mocked Turnstile and Email Service responses; live delivery still requires Cloudflare account configuration"
+    },
+    "form_validation_simulation": {
+      "status": "PASS",
+      "detail": "Invalid input rejected; simulated successful response produced success message"
+    },
+    "internal_links": {
+      "status": "PASS",
+      "broken": 0
+    },
+    "sitemap": {
+      "status": "PASS",
+      "urls": 23
+    },
+    "static_html": {
+      "status": "PASS",
+      "duplicate_ids": 0
+    },
+    "json_ld": {
+      "status": "PASS",
+      "type": "Organization"
+    },
+    "secret_scan": {
+      "status": "PASS",
+      "detail": "No obvious AWS access key/private key/embedded API-secret patterns found"
+    }
+  },
+  "not_yet_verified": {
+    "real_browser_rendering": "Headless Chromium could not start reliably in this execution environment.",
+    "physical_device_testing": "Requires real iOS, Android, tablet and desktop browsers.",
+    "lighthouse_pagespeed": "Requires a deployed production-candidate URL.",
+    "cloudflare_email_delivery": "Requires Email Service sender domain, verified destination, API token and live submission test.",
+    "whatsapp_gmail": "Requires live-device testing.",
+    "maps_pin": "Business owner must confirm the returned map pin.",
+    "business_and_brand_claims": "Owner must verify contact details, GSTIN, brand claims and project-photo permissions.",
+    "product_datasheets": "Exact manufacturer/model documents were not included in the supplied ZIP.",
+    "privacy_retention": "Business owner must confirm data retention and privacy policy."
+  }
+}

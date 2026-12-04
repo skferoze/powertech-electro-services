@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="blue-flow" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#1558e6" stop-opacity=".03"/>
+      <stop offset=".38" stop-color="#1558e6" stop-opacity=".19"/>
+      <stop offset=".72" stop-color="#1689d7" stop-opacity=".12"/>
+      <stop offset="1" stop-color="#1558e6" stop-opacity=".02"/>
+    </linearGradient>
+    <linearGradient id="green-flow" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#2f780b" stop-opacity=".02"/>
+      <stop offset=".32" stop-color="#2f780b" stop-opacity=".14"/>
+      <stop offset=".7" stop-color="#16a085" stop-opacity=".11"/>
+      <stop offset="1" stop-color="#2f780b" stop-opacity=".025"/>
+    </linearGradient>
+    <linearGradient id="blend-flow" x1="0" y1="0" x2="1" y2="0">
+      <stop stop-color="#1558e6" stop-opacity=".025"/>
+      <stop offset=".5" stop-color="#1689d7" stop-opacity=".09"/>
+      <stop offset="1" stop-color="#2f780b" stop-opacity=".045"/>
+    </linearGradient>
+  </defs>
+  <path fill="url(#blue-flow)" d="M-100 0H1540V226c-202 131-372 64-540-5-183-76-322-31-493 57C305 365 138 308-100 239z"/>
+  <path fill="url(#blend-flow)" d="M-100 367c238-124 389 75 604 60 234-16 361-198 607-107 143 53 239 157 429 149v195c-206-65-306-157-490-122-216 41-347 170-577 122C253 617 104 501-100 590z"/>
+  <path fill="url(#green-flow)" d="M-100 642c197-128 350-36 520 47 188 92 324 105 516 12 216-105 394-125 604 8v191H-100z"/>
+</svg>

@@ -2,7 +2,7 @@
 var PHONE="+91 89717 58218", WA="918971758218", ADDRESS="22-194/B, Opp. HP Petrol Bunk, Vaishnavi Towers, Rallaguda Road, Madhura Nagar, Shamshabad, Hyderabad";
 var MAP_URL="https://maps.app.goo.gl/3qLajo3wg7afVnNt5";
 var EMAIL="powertechelectroservices@gmail.com", GSTIN="36HDDPP4255B1ZM", CATEGORY="Service, Electrical & Electronics Equipments";
-var TURNSTILE_SITE_KEY="";
+var TURNSTILE_SITE_KEY="0x4AAAAAAGhRKY_GFHWiCu4W";
 var BR="ABB, Schneider Electric and Siemens";
 var P=[
 ["acb","ACB (Air Circuit Breakers)","Protect main incomers and large distribution boards in low voltage systems, built for high current ratings.",["Main incomer and bus coupler duty","Fixed and draw-out versions","Adjustable electronic protection settings","Available from "+BR]],
@@ -438,13 +438,25 @@ function initContactForm(){
   var gmail=document.getElementById("gmailB");
   gmail.addEventListener("click",function(){
     if(!validate())return;
-    var body=formContent(form),url="https://mail.google.com/mail/u/0/?tf=cm&fs=1&to="+encodeURIComponent(EMAIL)+"&su="+encodeURIComponent("Website enquiry: "+form.elements.topic.value)+"&body="+encodeURIComponent(body);
-    window.open(url,"_blank","noopener,noreferrer");
+    var body=formContent(form),url="https://mail.google.com/mail/?view=cm&fs=1&to="+encodeURIComponent(EMAIL)+"&su="+encodeURIComponent("Website enquiry: "+form.elements.topic.value)+"&body="+encodeURIComponent(body);
+    var link=document.createElement("a");
+    link.href=url;
+    link.target="_blank";
+    link.rel="noopener noreferrer";
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
     setMessage("Gmail compose opened. Review the details and press Send. Your enquiry is not sent until you send that email.","info");
   });
   document.getElementById("waB").addEventListener("click",function(){
     if(!validate())return;
-    window.open(wa+encodeURIComponent("Hello Powertech Electro Services\\n"+formContent(form)+"\\n\\nI will attach any relevant photos separately."),"_blank","noopener,noreferrer");
+    var link=document.createElement("a");
+    link.href=wa+encodeURIComponent("Hello Powertech Electro Services\\n"+formContent(form)+"\\n\\nI will attach any relevant photos separately.");
+    link.target="_blank";
+    link.rel="noopener noreferrer";
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
     setMessage("WhatsApp opened. Review the message, press Send, and attach any photos separately.","info");
   });
 }

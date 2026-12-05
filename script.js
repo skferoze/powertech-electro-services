@@ -438,15 +438,20 @@ function initContactForm(){
   var gmail=document.getElementById("gmailB");
   gmail.addEventListener("click",function(){
     if(!validate())return;
-    var body=formContent(form),url="https://mail.google.com/mail/?view=cm&fs=1&to="+encodeURIComponent(EMAIL)+"&su="+encodeURIComponent("Website enquiry: "+form.elements.topic.value)+"&body="+encodeURIComponent(body);
+    var subject="Website enquiry: "+form.elements.topic.value,body=formContent(form);
+    var isMobile=/Android|iPhone|iPad|iPod/i.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
+    var url=isMobile
+      ?"mailto:"+EMAIL+"?subject="+encodeURIComponent(subject)+"&body="+encodeURIComponent(body)
+      :"https://mail.google.com/mail/?view=cm&fs=1&to="+encodeURIComponent(EMAIL)+"&su="+encodeURIComponent(subject)+"&body="+encodeURIComponent(body);
     var link=document.createElement("a");
     link.href=url;
-    link.target="_blank";
-    link.rel="noopener noreferrer";
+    if(!isMobile){link.target="_blank";link.rel="noopener noreferrer"}
     document.body.appendChild(link);
     link.click();
     link.remove();
-    setMessage("Gmail compose opened. Review the details and press Send. Your enquiry is not sent until you send that email.","info");
+    setMessage(isMobile
+      ?"Your email app should open with the enquiry prepared. If prompted, choose Gmail. Review it and press Send; your enquiry is not sent until then."
+      :"Gmail compose opened. Review the details and press Send. Your enquiry is not sent until you send that email.","info");
   });
   document.getElementById("waB").addEventListener("click",function(){
     if(!validate())return;
